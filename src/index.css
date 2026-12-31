@@ -1,0 +1,135 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --accent-rgb: 225 27 46;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-surface font-sans text-navy antialiased dark:bg-navy-deep dark:text-slate-100;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-extrabold;
+  }
+
+  ::selection {
+    @apply bg-primary/20;
+  }
+
+  input[type='date'] {
+    color-scheme: light;
+  }
+
+  .dark input[type='date'] {
+    color-scheme: dark;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply rounded-full bg-navy/20 dark:bg-slate-100/20;
+  }
+}
+
+@layer components {
+  .label {
+    @apply mb-1.5 block text-sm font-bold text-navy dark:text-slate-200;
+  }
+
+  .input {
+    @apply w-full rounded-xl border border-edge bg-white px-4 py-2.5 text-sm font-medium text-navy outline-none transition placeholder:font-normal placeholder:text-navy/40 focus:border-accent focus:ring-2 focus:ring-accent/20 dark:border-navy-light dark:bg-navy dark:text-slate-100 dark:placeholder:text-slate-500;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-accent px-6 py-2.5 text-sm font-bold text-white shadow-pill transition hover:bg-accent/90 active:scale-[.98] disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-outline-light {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-white/40 px-6 py-2.5 text-sm font-bold text-white transition hover:bg-white/10 active:scale-[.98] disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-soft {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-edge bg-white px-5 py-2.5 text-sm font-bold text-navy transition hover:border-accent hover:text-accent active:scale-[.98] dark:border-navy-light dark:bg-navy dark:text-slate-100 dark:hover:border-accent;
+  }
+
+  .btn-whatsapp {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-whatsapp px-6 py-2.5 text-sm font-bold text-white shadow-lg shadow-whatsapp/30 transition hover:brightness-95 active:scale-[.98];
+  }
+
+  .card {
+    @apply rounded-2xl bg-white shadow-card dark:border dark:border-navy-light dark:bg-navy dark:shadow-none;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold;
+  }
+
+  .text-muted {
+    @apply text-navy/60 dark:text-slate-400;
+  }
+
+  .section-title {
+    @apply text-2xl font-extrabold sm:text-3xl;
+  }
+
+  .dash {
+    @apply inline-block h-[3px] w-8 rounded-full bg-white/70 sm:w-12;
+  }
+}
+
+@layer utilities {
+  /*
+   * Angled edge for the hero checklist panel. The slanted edge (with the red
+   * stripe behind it) always faces the headline block, in both directions.
+   */
+  .clip-angle {
+    clip-path: polygon(3.5rem 0, 100% 0, 100% 100%, 0 100%);
+  }
+
+  [dir='ltr'] .clip-angle {
+    clip-path: polygon(0 0, calc(100% - 3.5rem) 0, 100% 100%, 0 100%);
+  }
+}
+
+/* ---------- Print (A4 booking summaries) ---------- */
+@page {
+  size: A4;
+  margin: 10mm;
+}
+
+@media print {
+  body * {
+    visibility: hidden !important;
+  }
+
+  .print-area,
+  .print-area * {
+    visibility: visible !important;
+  }
+
+  .print-area {
+    position: fixed !important;
+    top: 0 !important;
+    inset-inline-start: 0 !important;
+    width: 190mm !important;
+    background: #fff !important;
+    color: #000 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+}
